@@ -20,8 +20,16 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
     <link rel="stylesheet" href="css/animate.min.css">
     <style>
-        body {
-            overflow-x: hidden;
+        /* 頂部捲動閱讀進度條 */
+        #scrollProgressBar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--brand-olive), var(--brand-gold), var(--brand-rose));
+            z-index: 2000;
+            transition: width 0.1s linear;
         }
 
         /* s03 carousel幻燈片 */
@@ -186,7 +194,7 @@
 
         .floating-category-menu .menu-item-btn:hover,
         .floating-category-menu .menu-item-btn.active {
-            background-color: #f3c623;
+            background-color: #bb8293;
             color: #1f2933;
         }
 
@@ -195,7 +203,7 @@
             height: 104px;
             border-radius: 50%;
             border: none;
-            background: linear-gradient(145deg, #ecc22b, #d4a314);
+            background: linear-gradient(145deg, #c992a2, #bb8293);
             color: #1f2933;
             font-weight: 700;
             font-size: 0.9rem;
@@ -243,7 +251,7 @@
             border-radius: 50%;
         }
 
-        /* s08 lecture課程介紹 */
+        /* s08 lecture課程介紹 | 講座*/
         #s08 {
             padding: 2rem 0;
         }
@@ -362,78 +370,12 @@
                 </span>
                 <a href="https://www.facebook.com/?locale=zh_TW" class="text-decoration-none text-primary"
                     aria-label="Facebook">
-                    <i class="fa-brands fa-facebook fa-lg"></i>
+                    <i class="fa-brands fa-facebook fa-4"></i>
                 </a>
             </div>
         </section>
 
-        <!-- s02 導覽列 -->
-        <section id="s02">
-            <div class="contain">
-                <nav class="navbar navbar-expand-lg bg-info">
-                    <div class="container-fluid">
-                        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
-                            <i class="bi bi-journal fs-4"></i>
-                            <span>daily.book 日常書屋</span>
-                        </a>
-                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-                            aria-expanded="false" aria-label="Toggle navigation">
-                            <span class="navbar-toggler-icon"></span>
-                        </button>
-
-                        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                                <li class="nav-item">
-                                    <a class="nav-link active" aria-current="page" href="#">首頁</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link" href="#s04">ally' 書架</a>
-                                </li>
-                                <li class="nav-item dropdown">
-                                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                                        aria-expanded="false">
-                                        與世界同步
-                                    </a>
-                                    <ul class="dropdown-menu">
-                                        <li><a class="dropdown-item"
-                                                href="https://zh.wikipedia.org/zh-tw/%E8%AB%BE%E8%B2%9D%E7%88%BE%E6%96%87%E5%AD%B8%E7%8D%8E%E5%BE%97%E4%B8%BB%E5%88%97%E8%A1%A8">諾貝爾文學獎</a>
-                                        </li>
-                                        <li><a class="dropdown-item"
-                                                href="https://www.books.com.tw/activity/world-page/001108/001108table.htm">布克獎</a>
-                                        </li>
-                                        <li>
-                                            <hr class="dropdown-divider">
-                                        </li>
-                                        <li><a class="dropdown-item"
-                                                href="https://www.youtube.com/results?search_query=%E9%9D%92%E6%98%A5%E6%84%9B%E8%AE%80%E6%9B%B8">大愛/青春愛讀書</a>
-                                        </li>
-                                    </ul>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link"
-                                        href="https://www.family977.com.tw/index.php?route=choice/program_detail&choice_program_id=172">音樂心旅行</a>
-                                </li>
-                            </ul>
-                            <form class="d-flex" role="search" onsubmit="return false;">
-                                <input class="form-control me-2" type="search" id="navSearchInput" placeholder="搜尋書名"
-                                    aria-label="Search">
-                                <button class="btn btn-outline-dark" type="button" id="navSearchBtn">Search</button>
-                            </form>
-                            <div>
-                                <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                                    <i class="fa-solid fa-user-plus fa-2x"></i>加入讀書會
-                                </button>
-                                <button type="button" class="btn" data-bs-toggle="modal"
-                                    data-bs-target="#loginModalLabel">
-                                    <i class="fa-solid fa-right-to-bracket fa-2x"></i>登入
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </nav>
-            </div>
-        </section>
+        
 
         <!-- 註冊讀書會 Modal -->
         <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true"
@@ -541,6 +483,75 @@
         </div>
     </header>
 
+
+    <!-- s02 導覽列 -->
+        <section id="s02" class="sticky-top">
+            <div class="contain">
+                <nav class="navbar navbar-expand-lg bg-info ">
+                    <div class="container-fluid">
+                        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#s10">
+                            <i class="bi bi-journal fs-4"></i>
+                            <span>daily.book 日常書屋</span>
+                        </a>
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                            aria-expanded="false" aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+
+                        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                                <li class="nav-item">
+                                    <a class="nav-link active" aria-current="page" href="#">首頁</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#s04">ally' 書架</a>
+                                </li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                        aria-expanded="false">
+                                        與世界同步
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item"
+                                                href="https://zh.wikipedia.org/zh-tw/%E8%AB%BE%E8%B2%9D%E7%88%BE%E6%96%87%E5%AD%B8%E7%8D%8E%E5%BE%97%E4%B8%BB%E5%88%97%E8%A1%A8">諾貝爾文學獎</a>
+                                        </li>
+                                        <li><a class="dropdown-item"
+                                                href="https://www.books.com.tw/activity/world-page/001108/001108table.htm">布克獎</a>
+                                        </li>
+                                        <li>
+                                            <hr class="dropdown-divider">
+                                        </li>
+                                        <li><a class="dropdown-item"
+                                                href="https://www.youtube.com/results?search_query=%E9%9D%92%E6%98%A5%E6%84%9B%E8%AE%80%E6%9B%B8">大愛/青春愛讀書</a>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                        href="https://www.family977.com.tw/index.php?route=choice/program_detail&choice_program_id=172">音樂心旅行</a>
+                                </li>
+                            </ul>
+                            <form class="d-flex" role="search" onsubmit="return false;">
+                                <input class="form-control me-2" type="search" id="navSearchInput" placeholder="搜尋書名"
+                                    aria-label="Search">
+                                <button class="btn btn-outline-dark" type="button" id="navSearchBtn">Search</button>
+                            </form>
+                            <div>
+                                <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                                    <i class="fa-solid fa-user-plus fa-2x"></i>加入讀書會
+                                </button>
+                                <button type="button" class="btn" data-bs-toggle="modal"
+                                    data-bs-target="#loginModalLabel">
+                                    <i class="fa-solid fa-right-to-bracket fa-2x"></i>登入
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </section>
+
     <main>
         <!-- s03：daily.book 書店形象廣告 Carousel -->
         <section id="s03" class="book-carousel-section">
@@ -641,7 +652,7 @@
             </div>
         </section>
 
-        <!-- s04 書籍清單（仿：左邊說明，右邊 4 本書籍） -->
+        <!-- s04 書籍清單（左文右書架） -->
         <section id="s04" class="books-section section-space">
             <div class="container">
                 <div class="row align-items-start g-5">
@@ -746,7 +757,8 @@
         <section id="s08">
             <div class="container">
                 <div class="row g-4 align-items-end mt-3">
-                    <div class="col-md-5 mb-4 order-md-2">
+                    <div class="col-md-5 mb-4 order-md-2 
+                    wow animate__animated animate__fadeInRight" data-wow-duration="0.9s">
                         <div class="bg-img lecture-image" style="background-image:url('image/b-s08.jpg');"></div>
                     </div>
                     <div class="col-md-7 order-md-1">
@@ -848,7 +860,7 @@
 
                     <!-- 高雄打狗 -->
                     <div class="col-md-6"
-                        style="background-image: url(image/b-s10-2.jpg); height:360px; background-size: cover; background-position: 0 0;">
+                        style="background-image: url(image/b-s10-2.jpg); height:360px; background-size: cover; background-position: 0 0;" >
                         <div class="city-card city-kaohsiung">
                             <div class="city-content">
                                 <small>HARBOR CITY</small>
@@ -874,16 +886,16 @@
                 <ul class="nav">
                     <ul class="nav nav-tabs">
                         <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="#s05">本月選書</a>
+                            <a class="nav-link active" aria-current="page" href="#s04">以書記憶</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#s04">以書記憶</a>
+                            <a class="nav-link" href="#s05">本月選書</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="#s08">書店文藝復興</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link disabled">Disabled</a>
+                            <a class="nav-link disabled">2027年讀書計畫</a>
                         </li>
                     </ul>
                 </ul>
@@ -918,7 +930,7 @@
                     奧斯汀的小說在後來的12年間絕版了<br>
                     去世16年，1832年這些小說以插圖本的形式分為五冊出版，成為了班特利「標準小說」系列的一部分。<br>
                     從此她的小說不再絕版...<br>
-                    p.s.《科學怪人》（Frankenstein，1831 年版，叢書第 9 號）
+                    <span class="d-inline-block mt-2 text-warning animate__animated animate__pulse animate__infinite">p.s.《科學怪人》（Frankenstein，1831 年版，叢書第 9 號）</span>
                 </p>
             </div>
 
