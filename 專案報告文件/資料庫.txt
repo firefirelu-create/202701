@@ -1,0 +1,95 @@
+有三種資料表示方法:目前放棄app和php
+一、php
+
+
+二、flask- Python->api串接sql
+1)	安裝python-3.15.3-amd64.exe
+2)	安裝專案中的虛擬環境執行檔C:\Users\user\Desktop\flask20261214\venv
+python -m venv venv
+3)	啟動Scripts\ activate
+venv\Scripts\activate
+4)	關閉虛擬環境 deactivate
+ 
+5)	安裝flask
+Pip install flask
+6)	執行python app.py
+
+
+
+三、script
+1. 書籍資料
+const books = [
+逐筆打字
+let currentCategory = "全部";
+2. 渲染書籍卡片（最多顯示 4 本 + 依序進場延遲）
+  function renderBooks() {
+            const bookList = document.getElementById("bookList");
+            const noResult = document.getElementById("noResult");
+            const searchHint = document.getElementById("searchHint");
+            const keyword = document.getElementById("bookSearch").value.trim().toLowerCase();
+
+            const filtered = books.filter(function (book) {
+                const matchCategory = (currentCategory === "全部" || book.category === currentCategory);
+                const matchKeyword = book.title.toLowerCase().includes(keyword) || book.desc.toLowerCase().includes(keyword);
+                return matchCategory && matchKeyword;
+            }).slice(0, 4);
+
+            bookList.innerHTML = "";
+
+            if (filtered.length === 0) {
+                noResult.classList.remove("d-none");
+                searchHint.textContent = "目前顯示 0 本書籍";
+                return;
+            }
+
+            noResult.classList.add("d-none");
+            const labelName = currentCategory === "全部" ? "全部選書" : currentCategory;
+            searchHint.textContent = `目前顯示 ${filtered.length} 本精選書籍（類別：${labelName}）`;
+
+            filtered.forEach(function (book, index) {
+                const col = document.createElement("div");
+                col.className = "col";
+
+                const card = document.createElement("div");
+                card.className = "wild-book-card h-100";
+                card.style.animationDelay = (index * 0.08) + "s";
+
+                const imgWrap = document.createElement("div");
+                imgWrap.className = "wild-book-img-wrap";
+
+                const img = document.createElement("img");
+                img.src = book.image;
+                img.alt = book.title;
+                img.className = "wild-book-img";
+                img.onerror = function () {
+                    this.onerror = null;
+                    this.src = "https://placehold.co/600x400/e8efe6/385c42?text=" + encodeURIComponent(book.title);
+                };
+                imgWrap.appendChild(img);
+
+                const titleDiv = document.createElement("div");
+                titleDiv.className = "wild-book-title";
+
+                const leftSpan = document.createElement("span");
+                const iconEl = document.createElement("i");
+                iconEl.className = `${book.icon} leaf-icon`;
+                leftSpan.appendChild(iconEl);
+                leftSpan.appendChild(document.createTextNode(book.title));
+
+                const arrowEl = document.createElement("i");
+                arrowEl.className = "bi bi-arrow-right arrow-icon";
+
+                titleDiv.append(leftSpan, arrowEl);
+
+                const descP = document.createElement("p");
+                descP.className = "wild-book-desc mb-0";
+                descP.textContent = book.desc;
+
+                card.append(imgWrap, titleDiv, descP);
+                col.appendChild(card);
+                bookList.appendChild(col);
+            });
+        }
+
+
+3. 右下角懸浮圓圈圈與搜尋連動
