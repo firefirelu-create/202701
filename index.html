@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="daily.book 日常書屋｜ally'app 專題報告，精選書單、每月選書、講座與城市走讀。">
     <title>daily.book 日常書屋｜ally'app 專題報告</title>
     <!-- Bootstrap 5.2.3 CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
@@ -30,7 +31,7 @@
         body {
             font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
             color: #1f2933;
-            overflow-x: hidden;
+            overflow-x: clip;
         }
 
         /* 頂部捲動閱讀進度條 */
@@ -42,7 +43,7 @@
             height: 4px;
             background: linear-gradient(90deg, var(--brand-olive), var(--brand-gold), var(--brand-rose));
             z-index: 2000;
-            transition: width 0.1s linear;
+            will-change: width;
         }
 
         /* s02 導覽列 */
@@ -79,6 +80,7 @@
         }
 
         .book-slide {
+            position: relative;
             min-height: 540px;
             background-position: center;
             background-size: cover;
@@ -87,21 +89,21 @@
         .carousel-mask {
             position: absolute;
             inset: 0;
-            background: linear-gradient(90deg, rgba(18, 25, 22, 0.78) 0%, rgba(18, 25, 22, 0.42) 100%);
+            background: linear-gradient(90deg, rgba(18, 25, 22, 0.8) 0%, rgba(18, 25, 22, 0.44) 100%);
+            z-index: 1;
         }
 
-        .book-caption {
+        #bookCarousel .book-caption {
             position: relative;
             z-index: 2;
             max-width: 760px;
             padding: 5rem 3rem;
             color: #fff;
             text-align: left;
-            left: 8%;
-            right: auto;
+            left: 0;
+            right: 0;
             bottom: auto;
-            top: 50%;
-            transform: translateY(-50%);
+            margin-left: 8%;
         }
 
         .book-subtitle {
@@ -248,11 +250,6 @@
             box-shadow: 0 14px 28px rgba(44, 62, 46, 0.14);
         }
 
-        .wild-book-img-wrap {
-            overflow: hidden;
-            border-radius: 12px;
-        }
-
         .wild-book-img {
             width: 100%;
             height: 200px;
@@ -263,7 +260,7 @@
         }
 
         .wild-book-card:hover .wild-book-img {
-            transform: scale(1.06);
+            transform: scale(1.04);
         }
 
         .wild-book-title {
@@ -531,13 +528,24 @@
             border-left: 5px solid var(--brand-gold);
         }
 
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            .wild-line,
+            .floating-circle-btn,
+            .animate__infinite {
+                animation: none !important;
+            }
+        }
+
         @media (max-width: 767.98px) {
             .book-slide {
                 min-height: 580px;
             }
 
-            .book-caption {
-                left: 0;
+            #bookCarousel .book-caption {
+                margin-left: 0;
                 padding: 2.5rem 1.5rem;
             }
 
@@ -568,7 +576,7 @@
 
     <!-- s01 頂部社群連結列 -->
     <header>
-        <section id="s01" class="bg-body py-2 border-bottom">
+        <div id="s01" class="bg-body py-2 border-bottom">
             <div class="container d-flex justify-content-between align-items-center small text-muted">
                 <span>
                     <i class="bi bi-book-half me-1 text-success"></i>
@@ -582,7 +590,7 @@
                     </a>
                 </div>
             </div>
-        </section>
+        </div>
 
         <!-- 註冊讀書會 Modal -->
         <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true"
@@ -590,7 +598,7 @@
             <div class="modal-dialog modal-dialog-centered modal-lg">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h1 class="modal-title fs-5 fw-bold" id="exampleModalLabel">加入日常讀書會</h1>
+                        <h2 class="modal-title fs-5 fw-bold" id="exampleModalLabel">加入日常讀書會</h2>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
@@ -663,7 +671,7 @@
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h1 class="modal-title fs-5 fw-bold" id="loginModalTitle">登入</h1>
+                        <h2 class="modal-title fs-5 fw-bold" id="loginModalTitle">登入</h2>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
@@ -698,8 +706,8 @@
     </header>
 
     <!-- s02 導覽列 -->
-    <section id="s02" class="sticky-top">
-        <nav class="navbar navbar-expand-lg navbar-book">
+    <div id="s02" class="sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-book" aria-label="主導覽列">
             <div class="container">
                 <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
                     <i class="bi bi-journal fs-4 text-success"></i>
@@ -745,7 +753,7 @@
                         </li>
                     </ul>
 
-                    <form class="d-flex me-lg-3 my-2 my-lg-0" role="search" onsubmit="return false;">
+                    <form class="d-flex me-lg-3 my-2 my-lg-0" role="search" id="navSearchForm">
                         <input class="form-control form-control-sm me-2" type="search" id="navSearchInput"
                             placeholder="搜尋書名" aria-label="Search">
                         <button class="btn btn-sm btn-outline-dark" type="button" id="navSearchBtn">Search</button>
@@ -764,7 +772,7 @@
                 </div>
             </div>
         </nav>
-    </section>
+    </div>
 
     <main>
         <!-- s03：daily.book 書店形象廣告 Carousel -->
@@ -778,7 +786,6 @@
                 </div>
 
                 <div class="carousel-inner">
-                    <!-- 第一張：日常閱讀 -->
                     <div class="carousel-item active book-slide slide-one"
                         style="background-image: url('image/b-s01-2.jpg');">
                         <div class="carousel-mask"></div>
@@ -786,9 +793,9 @@
                             <div class="book-subtitle">
                                 <i class="fa-solid fa-book-open me-2"></i>2026 書店文藝復興
                             </div>
-                            <h2 class="book-title">
+                            <h1 class="book-title">
                                 大愛：青春愛讀書<br><span>讀書才會知道的事</span>
-                            </h2>
+                            </h1>
                             <p class="book-description">
                                 有多久沒進書店呢？<br>跟著謝哲青的腳步，聽說書人說一本書給你聽
                             </p>
@@ -803,7 +810,6 @@
                         </div>
                     </div>
 
-                    <!-- 第二張：旅行文學 -->
                     <div class="carousel-item book-slide slide-two"
                         style="background-image: url('image/b-s03-2.jpg');">
                         <div class="carousel-mask"></div>
@@ -828,7 +834,6 @@
                         </div>
                     </div>
 
-                    <!-- 第三張：人生哲學 -->
                     <div class="carousel-item book-slide slide-three"
                         style="background-image: url('image/b-s01-3.jpg');">
                         <div class="carousel-mask"></div>
@@ -870,7 +875,6 @@
         <section id="s04" class="books-section section-space">
             <div class="container">
                 <div class="row align-items-start g-5">
-                    <!-- 左側說明區 -->
                     <div class="col-lg-4 text-center wow animate__animated animate__fadeInLeft" data-wow-duration="0.9s">
                         <div class="wild-left-box">
                             <p class="fw-bold mb-1" style="color: #2c3e2e;">讀書會正在讀的書</p>
@@ -889,11 +893,8 @@
                         </div>
                     </div>
 
-                    <!-- 右側 4 本書籍網格（2x2） -->
                     <div class="col-lg-8">
-                        <div class="row row-cols-1 row-cols-md-2 g-4" id="bookList">
-                            <!-- JavaScript 會將書籍放在這裡 -->
-                        </div>
+                        <div class="row row-cols-1 row-cols-md-2 g-4" id="bookList"></div>
                         <p class="text-center text-muted mt-4 d-none animate__animated animate__headShake" id="noResult">
                             找不到符合的書籍，請試試其他關鍵字。
                         </p>
@@ -936,7 +937,8 @@
             <div class="container">
                 <div class="row align-items-center g-4">
                     <div class="col-md-5 wow animate__animated animate__fadeInLeft" data-wow-duration="0.8s">
-                        <div class="s06-image" style="background-image:url('image/b-s06.jpg');"></div>
+                        <div class="s06-image" role="img" aria-label="日常書屋閱讀空間"
+                            style="background-image:url('image/b-s06.jpg');"></div>
                     </div>
                     <div class="col-md-7 wow animate__animated animate__fadeInRight" data-wow-duration="0.8s" data-wow-delay="0.15s">
                         <p class="eyebrow">說書屋簡介</p>
@@ -977,11 +979,12 @@
             <div class="container">
                 <div class="row g-4 align-items-end mt-3">
                     <div class="col-md-5 mb-4 order-md-2 wow animate__animated animate__fadeInRight" data-wow-duration="0.9s">
-                        <div class="bg-img lecture-image" style="background-image:url('image/b-s08.jpg');"></div>
+                        <div class="bg-img lecture-image" role="img" aria-label="書店講座現場情境"
+                            style="background-image:url('image/b-s08.jpg');"></div>
                     </div>
                     <div class="col-md-7 order-md-1 wow animate__animated animate__fadeInLeft" data-wow-duration="0.9s" data-wow-delay="0.15s">
+                        <h2 class="fw-bold mb-3">書店的文藝復興</h2>
                         <dl class="row mb-0 lh-lg">
-                            <h1 class="h2 fw-bold mb-3">書店的文藝復興</h1>
                             <dt class="col-sm-3">第一講</dt>
                             <dd class="col-sm-9">你選的書，藏著真正的自己</dd>
 
@@ -1052,10 +1055,9 @@
             </div>
         </section>
 
-        <!-- s10 徵才區塊 | 城市走讀 -->
+        <!-- s10 城市走讀 -->
         <section id="s10" class="container-fluid py-5">
             <div class="container">
-                <!-- 區塊標題 -->
                 <div class="text-center mb-5 wow animate__animated animate__fadeInUp" data-wow-duration="0.8s">
                     <small class="text-success fw-bold">CITY WALK</small>
                     <h2 class="fw-bold mt-2">城市走讀・探索生活</h2>
@@ -1063,7 +1065,6 @@
                 </div>
 
                 <div class="row g-4">
-                    <!-- 台南府城 -->
                     <div class="col-md-6 wow animate__animated animate__fadeInLeft" data-wow-duration="0.85s">
                         <div class="city-card city-tainan shadow-sm">
                             <div class="city-content">
@@ -1080,7 +1081,6 @@
                         </div>
                     </div>
 
-                    <!-- 高雄打狗 -->
                     <div class="col-md-6 wow animate__animated animate__fadeInRight" data-wow-duration="0.85s"
                         data-wow-delay="0.15s">
                         <div class="city-card city-kaohsiung shadow-sm">
@@ -1170,10 +1170,9 @@
         </div>
     </footer>
 
-    <!-- 右下角懸浮圓圈圈：隨一頁式網站捲動跟隨 -->
+    <!-- 右下角懸浮圓圈圈 -->
     <div class="floating-circle-wrap" id="floatingCircleWrap">
-        <!-- 點擊圓圈後展開的分類小選單 -->
-        <div class="floating-category-menu d-none" id="floatingCategoryMenu">
+        <div class="floating-category-menu d-none" id="floatingCategoryMenu" role="menu">
             <button type="button" class="menu-item-btn active" data-category="全部">
                 <i class="bi bi-book-half me-1"></i>全部選書
             </button>
@@ -1188,8 +1187,7 @@
             </button>
         </div>
 
-        <!-- 懸浮圓圈圈主按鈕 -->
-        <button type="button" class="floating-circle-btn" id="floatingCircleBtn" title="切換選書分類">
+        <button type="button" class="floating-circle-btn" id="floatingCircleBtn" title="切換選書分類" aria-expanded="false">
             <i class="bi bi-book-half"></i>
             <span id="floatingCircleText">全部選書 →</span>
         </button>
@@ -1197,23 +1195,33 @@
 
     <!-- Bootstrap & 第三方 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
 
     <script>
         // ==========================================
-        // 0. 頂部閱讀進度條動畫
+        // 0. 頂部閱讀進度條（rAF 節流）
         // ==========================================
-        window.addEventListener("scroll", function () {
-            const scrollTop = window.scrollY || document.documentElement.scrollTop;
-            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        (function initScrollProgress() {
             const bar = document.getElementById("scrollProgressBar");
-            if (bar) {
-                bar.style.width = progress + "%";
-            }
-        });
+            if (!bar) return;
+
+            let ticking = false;
+            const updateProgress = () => {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+                bar.style.width = `${progress}%`;
+                ticking = false;
+            };
+
+            window.addEventListener("scroll", () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(updateProgress);
+                    ticking = true;
+                }
+            }, { passive: true });
+        })();
 
         // ==========================================
         // 1. 書籍資料
@@ -1275,36 +1283,38 @@
                 image: "image/b-s02-1.jpg",
                 desc: "每個人都該擁有屬於自己的生命清單。"
             },
-            
-            
             {
                 title: "彼岸之嫁",
                 category: "情境小說",
                 icon: "fa-solid fa-feather",
                 image: "image/b-s02-2.24.jpg",
                 desc: "不甘命運被支配的女子，闖入幽冥，拯救她被侵犯的靈魂。"
-            },
-            
+            }
         ];
 
         let currentCategory = "全部";
 
         // ==========================================
-        // 2. 渲染書籍卡片（最多顯示 4 本 + 依序進場延遲）
+        // 2. 渲染書籍卡片（最多顯示 4 本）
         // ==========================================
         function renderBooks() {
             const bookList = document.getElementById("bookList");
             const noResult = document.getElementById("noResult");
             const searchHint = document.getElementById("searchHint");
-            const keyword = document.getElementById("bookSearch").value.trim().toLowerCase();
+            const bookSearch = document.getElementById("bookSearch");
+            if (!bookList || !noResult || !searchHint || !bookSearch) return;
 
-            const filtered = books.filter(function (book) {
-                const matchCategory = (currentCategory === "全部" || book.category === currentCategory);
-                const matchKeyword = book.title.toLowerCase().includes(keyword) || book.desc.toLowerCase().includes(keyword);
+            const keyword = bookSearch.value.trim().toLowerCase();
+
+            const filtered = books.filter((book) => {
+                const matchCategory = currentCategory === "全部" || book.category === currentCategory;
+                const matchKeyword =
+                    book.title.toLowerCase().includes(keyword) ||
+                    book.desc.toLowerCase().includes(keyword);
                 return matchCategory && matchKeyword;
             }).slice(0, 4);
 
-            bookList.innerHTML = "";
+            bookList.replaceChildren();
 
             if (filtered.length === 0) {
                 noResult.classList.remove("d-none");
@@ -1316,126 +1326,123 @@
             const labelName = currentCategory === "全部" ? "全部選書" : currentCategory;
             searchHint.textContent = `目前顯示 ${filtered.length} 本精選書籍（類別：${labelName}）`;
 
-            filtered.forEach(function (book, index) {
+            const fragment = document.createDocumentFragment();
+
+            filtered.forEach((book) => {
                 const col = document.createElement("div");
                 col.className = "col";
 
                 const card = document.createElement("div");
                 card.className = "wild-book-card h-100";
-                card.style.animationDelay = (index * 0.08) + "s";
-
-                const imgWrap = document.createElement("div");
-                imgWrap.className = "wild-book-img-wrap";
 
                 const img = document.createElement("img");
                 img.src = book.image;
                 img.alt = book.title;
                 img.className = "wild-book-img";
-                img.onerror = function () {
-                    this.onerror = null;
-                    this.src = "https://placehold.co/600x400/e8efe6/385c42?text=" + encodeURIComponent(book.title);
-                };
-                imgWrap.appendChild(img);
+                img.loading = "lazy";
+                img.addEventListener("error", () => {
+                    img.src = `https://placehold.co/600x400/e8efe6/385c42?text=${encodeURIComponent(book.title)}`;
+                }, { once: true });
 
-                const titleDiv = document.createElement("div");
-                titleDiv.className = "wild-book-title";
+                const titleRow = document.createElement("div");
+                titleRow.className = "wild-book-title";
 
-                const leftSpan = document.createElement("span");
-                const iconEl = document.createElement("i");
-                iconEl.className = `${book.icon} leaf-icon`;
-                leftSpan.appendChild(iconEl);
-                leftSpan.appendChild(document.createTextNode(book.title));
+                const titleLeft = document.createElement("span");
+                const leafIcon = document.createElement("i");
+                leafIcon.className = `${book.icon} leaf-icon`;
+                leafIcon.setAttribute("aria-hidden", "true");
+                titleLeft.append(leafIcon, document.createTextNode(book.title));
 
-                const arrowEl = document.createElement("i");
-                arrowEl.className = "bi bi-arrow-right arrow-icon";
+                const arrowIcon = document.createElement("i");
+                arrowIcon.className = "bi bi-arrow-right arrow-icon";
+                arrowIcon.setAttribute("aria-hidden", "true");
 
-                titleDiv.append(leftSpan, arrowEl);
+                titleRow.append(titleLeft, arrowIcon);
 
-                const descP = document.createElement("p");
-                descP.className = "wild-book-desc mb-0";
-                descP.textContent = book.desc;
+                const desc = document.createElement("p");
+                desc.className = "wild-book-desc mb-0";
+                desc.textContent = book.desc;
 
-                card.append(imgWrap, titleDiv, descP);
+                card.append(img, titleRow, desc);
                 col.appendChild(card);
-                bookList.appendChild(col);
+                fragment.appendChild(col);
             });
+
+            bookList.appendChild(fragment);
         }
-
-
-        
-
-        //可直接接在 #s04 的安全篩選與渲染骨架
-
-        function renderBookshelf(container, books) {
-  const fragment = document.createDocumentFragment();
-
-  books.forEach((book) => {
-    const col = document.createElement('div');
-    col.className = 'col-md-6 col-lg-4';
-
-    const card = document.createElement('article');
-    card.className = 'wild-book-card';
-
-    const img = document.createElement('img');
-    img.className = 'wild-book-img';
-    img.loading = 'lazy';
-    img.src = book.cover;
-    img.alt = book.title;
-
-    const title = document.createElement('h3');
-    title.className = 'wild-book-title';
-    title.textContent = book.title;
-
-    const desc = document.createElement('p');
-    desc.className = 'wild-book-desc';
-    desc.textContent = book.summary;
-
-    card.append(img, title, desc);
-    col.appendChild(card);
-    fragment.appendChild(col);
-  });
-
-  container.replaceChildren(fragment);
-}
 
         // ==========================================
         // 3. 右下角懸浮圓圈圈與搜尋連動
         // ==========================================
+        const floatingCircleWrap = document.getElementById("floatingCircleWrap");
         const floatingCircleBtn = document.getElementById("floatingCircleBtn");
         const floatingCategoryMenu = document.getElementById("floatingCategoryMenu");
         const floatingCircleText = document.getElementById("floatingCircleText");
         const menuButtons = document.querySelectorAll(".menu-item-btn");
-        const bookSearch = document.getElementById("bookSearch");
+        const bookSearchEl = document.getElementById("bookSearch");
+        const navSearchForm = document.getElementById("navSearchForm");
+        const navSearchInput = document.getElementById("navSearchInput");
+        const navSearchBtn = document.getElementById("navSearchBtn");
+
+        const setMenuOpen = (isOpen) => {
+            if (!floatingCategoryMenu || !floatingCircleBtn) return;
+            floatingCategoryMenu.classList.toggle("d-none", !isOpen);
+            floatingCircleBtn.setAttribute("aria-expanded", String(isOpen));
+        };
 
         if (floatingCircleBtn && floatingCategoryMenu) {
-            floatingCircleBtn.addEventListener("click", function () {
-                floatingCategoryMenu.classList.toggle("d-none");
+            floatingCircleBtn.addEventListener("click", () => {
+                const isOpen = floatingCategoryMenu.classList.contains("d-none");
+                setMenuOpen(isOpen);
+            });
+
+            document.addEventListener("click", (event) => {
+                if (floatingCircleWrap && !floatingCircleWrap.contains(event.target)) {
+                    setMenuOpen(false);
+                }
+            });
+
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape") {
+                    setMenuOpen(false);
+                }
             });
         }
 
-        menuButtons.forEach(function (btn) {
-            btn.addEventListener("click", function () {
-                menuButtons.forEach(b => b.classList.remove("active"));
-                this.classList.add("active");
+        menuButtons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                menuButtons.forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
 
-                currentCategory = this.getAttribute("data-category");
-                floatingCircleText.textContent = (currentCategory === "全部" ? "全部選書" : currentCategory) + " →";
-                floatingCategoryMenu.classList.add("d-none");
+                currentCategory = btn.getAttribute("data-category") || "全部";
+                if (floatingCircleText) {
+                    floatingCircleText.textContent = `${currentCategory === "全部" ? "全部選書" : currentCategory} →`;
+                }
+                setMenuOpen(false);
 
-                if (bookSearch) {
-                    bookSearch.value = "";
+                if (bookSearchEl) {
+                    bookSearchEl.value = "";
                 }
 
                 renderBooks();
-                document.getElementById("s04").scrollIntoView({ behavior: "smooth" });
+                document.getElementById("s04")?.scrollIntoView({ behavior: "smooth" });
             });
         });
 
-        bookSearch.addEventListener("input", renderBooks);
-        document.getElementById("navSearchBtn").addEventListener("click", function () {
-            bookSearch.value = document.getElementById("navSearchInput").value;
+        bookSearchEl?.addEventListener("input", renderBooks);
+
+        const triggerNavSearch = () => {
+            if (bookSearchEl && navSearchInput) {
+                bookSearchEl.value = navSearchInput.value;
+            }
             renderBooks();
-            document.getElementById("s04").scrollIntoView({ behavior: "smooth" });
+            document.getElementById("s04")?.scrollIntoView({ behavior: "smooth" });
+        };
+
+        navSearchBtn?.addEventListener("click", triggerNavSearch);
+        navSearchForm?.addEventListener("submit", (event) => {
+            event.preventDefault();
+            triggerNavSearch();
         });
 
         renderBooks();
@@ -1451,101 +1458,118 @@
         const newsLabel = document.getElementById("news_label");
 
         function toggleValidity(el, valid) {
+            if (!el) return valid;
             el.classList.toggle("is-valid", valid);
             el.classList.toggle("is-invalid", !valid);
             return valid;
         }
 
-        usernameInput.addEventListener("input", function () {
+        usernameInput?.addEventListener("input", function () {
             const len = this.value.trim().length;
             toggleValidity(this, len >= 1 && len <= 12);
         });
 
-        emailInput.addEventListener("input", function () {
+        emailInput?.addEventListener("input", function () {
             const val = this.value.trim();
             toggleValidity(this, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val));
         });
 
-        passwordInput.addEventListener("input", function () {
+        passwordInput?.addEventListener("input", function () {
             const valid = this.value.length >= 6 && this.value.length <= 12;
             toggleValidity(this, valid);
-            if (rePasswordInput.value !== "") {
+            if (rePasswordInput && rePasswordInput.value !== "") {
                 toggleValidity(rePasswordInput, rePasswordInput.value === this.value && valid);
             }
         });
 
-        rePasswordInput.addEventListener("input", function () {
-            toggleValidity(this, this.value === passwordInput.value && this.value.length >= 6);
+        rePasswordInput?.addEventListener("input", function () {
+            toggleValidity(this, this.value === passwordInput?.value && this.value.length >= 6);
         });
 
-        newsSwitch.addEventListener("change", function () {
-            newsLabel.textContent = this.checked ? "願意" : "不願意";
+        newsSwitch?.addEventListener("change", function () {
+            if (newsLabel) {
+                newsLabel.textContent = this.checked ? "願意" : "不願意";
+            }
         });
 
-        document.getElementById("ok_btn").addEventListener("click", function () {
-            const uOk = toggleValidity(usernameInput, usernameInput.value.trim().length >= 1 && usernameInput.value.trim().length <= 12);
-            const eOk = toggleValidity(emailInput, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim()));
-            const pOk = toggleValidity(passwordInput, passwordInput.value.length >= 6 && passwordInput.value.length <= 12);
-            const rOk = toggleValidity(rePasswordInput, rePasswordInput.value === passwordInput.value && rePasswordInput.value.length >= 6);
+        document.getElementById("ok_btn")?.addEventListener("click", () => {
+            const usernameVal = usernameInput?.value.trim() || "";
+            const emailVal = emailInput?.value.trim() || "";
+            const passwordVal = passwordInput?.value || "";
+            const rePasswordVal = rePasswordInput?.value || "";
+
+            const uOk = toggleValidity(usernameInput, usernameVal.length >= 1 && usernameVal.length <= 12);
+            const eOk = toggleValidity(emailInput, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal));
+            const pOk = toggleValidity(passwordInput, passwordVal.length >= 6 && passwordVal.length <= 12);
+            const rOk = toggleValidity(rePasswordInput, rePasswordVal === passwordVal && passwordVal.length >= 6);
 
             if (uOk && eOk && pOk && rOk) {
                 const showMsg = document.getElementById("showmessage");
-                showMsg.innerHTML = "";
+                if (showMsg) {
+                    showMsg.replaceChildren();
+                    const infoLines = [
+                        `代表書名：${usernameVal}`,
+                        `Email：${emailVal}`,
+                        `接收讀書心得：${newsSwitch?.checked ? "願意" : "不願意"}`
+                    ];
 
-                const infoLines = [
-                    `代表書名：${usernameInput.value.trim()}`,
-                    `Email：${emailInput.value.trim()}`,
-                    `接收讀書心得：${newsSwitch.checked ? "願意" : "不願意"}`
-                ];
+                    infoLines.forEach((line) => {
+                        const p = document.createElement("p");
+                        p.className = "mb-1";
+                        p.textContent = line;
+                        showMsg.appendChild(p);
+                    });
+                }
 
-                infoLines.forEach(line => {
-                    const p = document.createElement("p");
-                    p.className = "mb-1";
-                    p.textContent = line;
-                    showMsg.appendChild(p);
-                });
-
-                document.getElementById("message").classList.remove("d-none");
-                const modal = bootstrap.Modal.getInstance(document.getElementById("exampleModal"));
-                if (modal) modal.hide();
+                document.getElementById("message")?.classList.remove("d-none");
+                const modalEl = document.getElementById("exampleModal");
+                if (modalEl) {
+                    bootstrap.Modal.getInstance(modalEl)?.hide();
+                }
 
                 if (typeof Swal !== "undefined") {
                     Swal.fire({
                         icon: "success",
                         title: "加入讀書會成功！",
-                        text: `歡迎《${usernameInput.value.trim()}》一起閱讀同道`,
+                        text: `歡迎《${usernameVal}》一起閱讀同道`,
                         confirmButtonColor: "#2c3e2e"
                     });
                 }
             }
         });
 
-        document.getElementById("closeMessageBtn").addEventListener("click", function () {
-            document.getElementById("message").classList.add("d-none");
+        document.getElementById("closeMessageBtn")?.addEventListener("click", () => {
+            document.getElementById("message")?.classList.add("d-none");
         });
 
-        document.getElementById("loginForm").addEventListener("submit", function (e) {
+        document.getElementById("loginForm")?.addEventListener("submit", (e) => {
             e.preventDefault();
-            const bookName = document.getElementById("loginUsername").value.trim();
+            const bookName = document.getElementById("loginUsername")?.value.trim() || "";
             if (bookName) {
                 const badge = document.getElementById("userStatusBadge");
-                badge.textContent = `書友：${bookName}`;
-                badge.classList.remove("d-none");
-                const modal = bootstrap.Modal.getInstance(document.getElementById("loginModalLabel"));
-                if (modal) modal.hide();
+                if (badge) {
+                    badge.textContent = `書友：${bookName}`;
+                    badge.classList.remove("d-none");
+                }
+                const modalEl = document.getElementById("loginModalLabel");
+                if (modalEl) {
+                    bootstrap.Modal.getInstance(modalEl)?.hide();
+                }
             }
         });
     </script>
 
     <!-- 啟動 WOW.js 捲動進場動畫 -->
     <script>
-        new WOW({
-            boxClass: "wow",
-            animateClass: "animate__animated",
-            offset: 60,
-            mobile: true,
-            live: true
-        }).init();
+        if (typeof WOW !== "undefined") {
+            new WOW({
+                boxClass: "wow",
+                animateClass: "animate__animated",
+                offset: 60,
+                mobile: true,
+                live: false
+            }).init();
+        }
     </script>
 </body>
 
