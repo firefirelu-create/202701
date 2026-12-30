@@ -871,7 +871,7 @@
             </div>
         </section>
 
-        <!-- s04 書籍清單（左邊說明，右邊 4 本書籍） -->
+        <!-- s04 書籍清單（左邊說明，右邊書架＋展開更多／收合） -->
         <section id="s04" class="books-section section-space">
             <div class="container">
                 <div class="row align-items-start g-5">
@@ -889,7 +889,7 @@
                                 <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
                                 <input type="search" id="bookSearch" class="form-control" placeholder="搜尋書名，例如：撒哈拉">
                             </div>
-                            <p class="small text-muted mt-2 mb-0" id="searchHint">目前顯示 4 本精選書籍（類別：全部選書）</p>
+                            <p class="small text-muted mt-2 mb-0" id="searchHint">載入書單中...</p>
                         </div>
                     </div>
 
@@ -898,6 +898,15 @@
                         <p class="text-center text-muted mt-4 d-none animate__animated animate__headShake" id="noResult">
                             找不到符合的書籍，請試試其他關鍵字。
                         </p>
+                        <!-- 顯示更多 / 收合按鈕 -->
+                        <div class="text-center mt-4 d-none" id="loadMoreWrap">
+                            <button type="button" class="btn btn-outline-success rounded-pill px-4" id="loadMoreBtn">
+                                顯示更多書籍
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary rounded-pill px-4 ms-2 d-none" id="collapseBtn">
+                                收合書架
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1224,9 +1233,14 @@
         })();
 
         // ==========================================
-        // 1. 書籍資料
+        // 1. 書籍資料（改由 books.json 載入，附離線備援資料）
         // ==========================================
-        const books = [
+        const PAGE_SIZE = 4;
+        let visibleCount = PAGE_SIZE;
+        let currentCategory = "全部";
+        let books = [];
+
+        const FALLBACK_BOOKS = [
             {
                 title: "昨日世界：一個歐洲人的回憶",
                 category: "人生哲學",
@@ -1292,43 +1306,73 @@
             }
         ];
 
-        let currentCategory = "全部";
+        async function loadBooksData() {
+            try {
+                const res = await fetch("./js/books.json", { cache: "no-store" });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                books = Array.isArray(data) ? data : FALLBACK_BOOKS;
+            } catch (err) {
+                // 直接以 file:// 開啟或尚未上傳 books.json 時自動降級使用備援書單
+                books = FALLBACK_BOOKS;
+            }
+            renderBooks();
+        }
 
         // ==========================================
-        // 2. 渲染書籍卡片（最多顯示 4 本）
+        // 2. 渲染書籍卡片（支援分批「顯示更多」與「收合」）
         // ==========================================
         function renderBooks() {
             const bookList = document.getElementById("bookList");
             const noResult = document.getElementById("noResult");
             const searchHint = document.getElementById("searchHint");
             const bookSearch = document.getElementById("bookSearch");
+            const loadMoreWrap = document.getElementById("loadMoreWrap");
+            const loadMoreBtn = document.getElementById("loadMoreBtn");
+            const collapseBtn = document.getElementById("collapseBtn");
             if (!bookList || !noResult || !searchHint || !bookSearch) return;
 
             const keyword = bookSearch.value.trim().toLowerCase();
 
-            const filtered = books.filter((book) => {
+            const allFiltered = books.filter((book) => {
                 const matchCategory = currentCategory === "全部" || book.category === currentCategory;
                 const matchKeyword =
                     book.title.toLowerCase().includes(keyword) ||
                     book.desc.toLowerCase().includes(keyword);
                 return matchCategory && matchKeyword;
-            }).slice(0, 4);
+            });
 
+            const displayed = allFiltered.slice(0, visibleCount);
             bookList.replaceChildren();
 
-            if (filtered.length === 0) {
+            if (allFiltered.length === 0) {
                 noResult.classList.remove("d-none");
+                loadMoreWrap?.classList.add("d-none");
                 searchHint.textContent = "目前顯示 0 本書籍";
                 return;
             }
 
             noResult.classList.add("d-none");
             const labelName = currentCategory === "全部" ? "全部選書" : currentCategory;
-            searchHint.textContent = `目前顯示 ${filtered.length} 本精選書籍（類別：${labelName}）`;
+            searchHint.textContent = `目前顯示 ${displayed.length} / 共 ${allFiltered.length} 本精選書籍（類別：${labelName}）`;
+
+            // 控制「顯示更多」與「收合」按鈕
+            if (loadMoreWrap && loadMoreBtn && collapseBtn) {
+                const hasMore = displayed.length < allFiltered.length;
+                const canCollapse = visibleCount > PAGE_SIZE && allFiltered.length > PAGE_SIZE;
+
+                loadMoreWrap.classList.toggle("d-none", !hasMore && !canCollapse);
+                loadMoreBtn.classList.toggle("d-none", !hasMore);
+                collapseBtn.classList.toggle("d-none", !canCollapse);
+                if (hasMore) {
+                    const remaining = allFiltered.length - displayed.length;
+                    loadMoreBtn.textContent = `顯示更多書籍（還有 ${remaining} 本）`;
+                }
+            }
 
             const fragment = document.createDocumentFragment();
 
-            filtered.forEach((book) => {
+            displayed.forEach((book) => {
                 const col = document.createElement("div");
                 col.className = "col";
 
@@ -1372,7 +1416,7 @@
         }
 
         // ==========================================
-        // 3. 右下角懸浮圓圈圈與搜尋連動
+        // 3. 右下角懸浮圓圈圈、分頁與搜尋連動
         // ==========================================
         const floatingCircleWrap = document.getElementById("floatingCircleWrap");
         const floatingCircleBtn = document.getElementById("floatingCircleBtn");
@@ -1383,6 +1427,8 @@
         const navSearchForm = document.getElementById("navSearchForm");
         const navSearchInput = document.getElementById("navSearchInput");
         const navSearchBtn = document.getElementById("navSearchBtn");
+        const loadMoreBtnEl = document.getElementById("loadMoreBtn");
+        const collapseBtnEl = document.getElementById("collapseBtn");
 
         const setMenuOpen = (isOpen) => {
             if (!floatingCategoryMenu || !floatingCircleBtn) return;
@@ -1415,6 +1461,7 @@
                 btn.classList.add("active");
 
                 currentCategory = btn.getAttribute("data-category") || "全部";
+                visibleCount = PAGE_SIZE;
                 if (floatingCircleText) {
                     floatingCircleText.textContent = `${currentCategory === "全部" ? "全部選書" : currentCategory} →`;
                 }
@@ -1429,12 +1476,27 @@
             });
         });
 
-        bookSearchEl?.addEventListener("input", renderBooks);
+        bookSearchEl?.addEventListener("input", () => {
+            visibleCount = PAGE_SIZE;
+            renderBooks();
+        });
+
+        loadMoreBtnEl?.addEventListener("click", () => {
+            visibleCount += PAGE_SIZE;
+            renderBooks();
+        });
+
+        collapseBtnEl?.addEventListener("click", () => {
+            visibleCount = PAGE_SIZE;
+            renderBooks();
+            document.getElementById("s04")?.scrollIntoView({ behavior: "smooth" });
+        });
 
         const triggerNavSearch = () => {
             if (bookSearchEl && navSearchInput) {
                 bookSearchEl.value = navSearchInput.value;
             }
+            visibleCount = PAGE_SIZE;
             renderBooks();
             document.getElementById("s04")?.scrollIntoView({ behavior: "smooth" });
         };
@@ -1445,7 +1507,7 @@
             triggerNavSearch();
         });
 
-        renderBooks();
+        loadBooksData();
 
         // ==========================================
         // 4. 註冊表單驗證與確認訊息

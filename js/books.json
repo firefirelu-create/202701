@@ -1,0 +1,107 @@
+[
+  {
+    "title": "昨日世界：一個歐洲人的回憶",
+    "category": "人生哲學",
+    "icon": "fa-solid fa-seedling",
+    "image": "image/b-s01-1.jpg",
+    "desc": "三毛筆下的沙漠生活日常，在荒涼與炙熱之中，寫出對生命與自由最真摯的熱愛。"
+  },
+  {
+    "title": "在黑暗中相遇",
+    "category": "人生哲學",
+    "icon": "fa-solid fa-leaf",
+    "image": "image/b-s01-2.jpg",
+    "desc": "也許，我們所有的旅行，都是為了遇見黑暗裡脆弱的自己。"
+  },
+  {
+    "title": "哲學的慰藉",
+    "category": "人生哲學",
+    "icon": "fa-solid fa-spa",
+    "image": "image/b-s01-3.jpg",
+    "desc": "不受歡迎、缺錢、遭遇挫折、被瞧不起、心碎、困頓的哲學心靈良方，六位哲學家的智慧，解決六種人生問題。"
+  },
+  {
+    "title": "如是我聞如是我聞：金剛經筆記",
+    "category": "人生哲學",
+    "icon": "fa-solid fa-spa",
+    "image": "image/b-s01-4.jpg",
+    "desc": "和最深的自己對話。"
+  },
+  {
+    "title": "不逃跑的陪伴",
+    "category": "人生哲學",
+    "icon": "fa-solid fa-spa",
+    "image": "image/b-s01-5.jpg",
+    "desc": "在陪病相伴的路上，如何選擇面對、學會轉念、正向克服，讓自己好好喘息。"
+  },
+  {
+    "title": "追逐日光",
+    "category": "人生哲學",
+    "icon": "fa-solid fa-spa",
+    "image": "image/b-s01-6.jpg",
+    "desc": "為生命最後的 100 天擬定「最勇敢的企畫案」，並成為生命中最棒的時光。"
+  },
+  {
+    "title": "親愛的安德烈",
+    "category": "人生哲學",
+    "icon": "fa-solid fa-spa",
+    "image": "image/b-s01-7.jpg",
+    "desc": "我們是兩代人，中間隔個三十年。我們也是兩國人，中間隔個東西文化。我們原來也可能在他十八歲那年，就像水上浮萍一樣各自蕩開，從此天涯淡泊，但是我們做了不同的嘗試——我努力了，他也回報以同等的努力。我認識了人生裡第一個十八歲的人，他也第一次認識了自己的母親。"
+  },
+  {
+    "title": "原來你非不快樂",
+    "category": "人生哲學",
+    "icon": "fa-solid fa-spa",
+    "image": "image/b-s01-7.jpg",
+    "desc": "只有你一人未發覺。"
+  },
+  {
+    "title": "孤獨六講",
+    "category": "人生哲學",
+    "icon": "fa-solid fa-spa",
+    "image": "image/b-s01-9.jpg",
+    "desc": "孤獨沒有什麼不好，使孤獨變得不好，是因為你害孤獨。"
+  },
+  {
+    "title": "初老,然後呢?",
+    "category": "人生哲學",
+    "icon": "fa-solid fa-spa",
+    "image": "image/b-s01-9.jpg",
+    "desc": "米果的老青春.幸福論。"
+  },
+  {
+    "title": "撒哈拉的故事",
+    "category": "旅行文學",
+    "icon": "fa-solid fa-seedling",
+    "image": "image/b-s03-1.jpg",
+    "desc": "流浪文學的起點，我們愛上三毛的原點。"
+  },
+  {
+    "title": "漁港好日",
+    "category": "旅行文學",
+    "icon": "fa-solid fa-leaf",
+    "image": "image/b-s03-2.jpg",
+    "desc": "描繪漁港山海風光、日夜節奏與在地人情，呈現人與海洋土地之間的情感，以及寧靜舒壓的漁港生活氛圍。"
+  },
+  {
+    "title": "走河",
+    "category": "旅行文學",
+    "icon": "fa-solid fa-leaf",
+    "image": "image/b-s03-4.jpg",
+    "desc": "從轉山到走河"
+  },
+  {
+    "title": "生命清單",
+    "category": "情境小說",
+    "icon": "fa-solid fa-leaf",
+    "image": "image/b-s02-1.jpg",
+    "desc": "每個人都該擁有屬於自己的生命清單。"
+  },
+  {
+    "title": "彼岸之嫁",
+    "category": "情境小說",
+    "icon": "fa-solid fa-feather",
+    "image": "image/b-s02-2.24.jpg",
+    "desc": "不甘命運被支配的女子，闖入幽冥，拯救她被侵犯的靈魂。"
+  }
+]
