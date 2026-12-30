@@ -52,7 +52,7 @@
     "title": "原來你非不快樂",
     "category": "人生哲學",
     "icon": "fa-solid fa-spa",
-    "image": "image/b-s01-7.jpg",
+    "image": "image/b-s01-8.jpg",
     "desc": "只有你一人未發覺。"
   },
   {
@@ -66,8 +66,64 @@
     "title": "初老,然後呢?",
     "category": "人生哲學",
     "icon": "fa-solid fa-spa",
-    "image": "image/b-s01-9.jpg",
+    "image": "image/b-s01-10.jpg",
     "desc": "米果的老青春.幸福論。"
+  },
+  {
+    "title": "為你自己活一次",
+    "category": "人生哲學",
+    "icon": "fa-solid fa-spa",
+    "image": "image/b-s01-11.jpg",
+    "desc": "蔡康永的情商課。"
+  },
+  {
+    "title": "文茜說世紀典範人物",
+    "category": "人生哲學",
+    "icon": "fa-solid fa-spa",
+    "image": "image/b-s01-12.jpg",
+    "desc": "不帶虛名的外衣走天涯。"
+  },
+  {
+    "title": "天長地久",
+    "category": "人生哲學",
+    "icon": "fa-solid fa-spa",
+    "image": "image/b-s01-13.jpg",
+    "desc": "給美君的信。"
+  },
+  {
+    "title": "見字,如見故人來",
+    "category": "人生哲學",
+    "icon": "fa-solid fa-spa",
+    "image": "image/b-s01-14.jpg",
+    "desc": "重現並傳承文字的美好之書。"
+  },
+  {
+    "title": "20幾歲決定女人的一生",
+    "category": "人生哲學",
+    "icon": "fa-solid fa-spa",
+    "image": "image/b-s01-15.jpg",
+    "desc": "女孩們醒醒吧!別再做夢了。"
+  },
+  {
+    "title": "這不是你想的藝術書",
+    "category": "人生哲學",
+    "icon": "fa-solid fa-spa",
+    "image": "image/b-s01-16.jpg",
+    "desc": "原來看懂人，就看懂畫，說不出口的、不可告人的，都藏在畫中？！。"
+  },
+  {
+    "title": "自己的房間",
+    "category": "人生哲學",
+    "icon": "fa-solid fa-spa",
+    "image": "image/b-s01-17.jpg",
+    "desc": "a room of one's own。"
+  },
+  {
+    "title": "m型窮人的prada",
+    "category": "人生哲學",
+    "icon": "fa-solid fa-spa",
+    "image": "image/b-s01-18.jpg",
+    "desc": "m型時代白手致富的33堂必修課。"
   },
   {
     "title": "撒哈拉的故事",
